@@ -1,27 +1,29 @@
 // TODO agregar todo lo necesario para completar la implementación del carrito
 object carrito {
 
+
+const property listaDeProductos = []
+
 	method agregar(producto) {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería agregar el producto al carrito
+		listaDeProductos.add(producto)
 	}
 
 	method estaVacio() {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería retornar un booleano
-		return false
+		if(listaDeProductos.isEmpty())
+			return true
+		
+		else
+			return false
 	}
 	
 	method cantidadDeProductos() {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería retornar un número
-		return 0
+		return 	listaDeProductos.size()
+
 	}
 	
 	method totalAAbonar() {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería retornar un número
-		return 0
+		return 	listaDeProductos.map({producto => producto.precio()}).sum()
+
 	}
 	
 	method productoMasCaro() {
@@ -38,3 +40,20 @@ object carrito {
 }
 
 // TODO modelar a los productos como creas conveniente
+
+
+class ProductoUnitario {
+
+	const nombre
+	const precioUnitario
+
+}
+
+class ProductoPorPeso {
+
+	const nombre
+	const precioPorKilo
+	const peso
+	const precio = precioPorKilo * peso
+
+}
