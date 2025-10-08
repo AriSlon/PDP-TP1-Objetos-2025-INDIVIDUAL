@@ -26,7 +26,7 @@ object carrito {
 
 class ProductoUnitario {
 
-	const property nombre
+	const  nombre
 	const property precio
 
 	method descripcion() = nombre
@@ -42,6 +42,6 @@ class ProductoPorPeso {
 	method precio() = precioPorKilo * peso
 
 	method descripcion() = nombre + " x " + peso + " kg"
-	
+
 }
 

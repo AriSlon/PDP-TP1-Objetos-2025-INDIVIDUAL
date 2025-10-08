@@ -88,5 +88,3 @@ describe "Supermercado" {
 		assert.equals(["Chocolate", "Leche", "Queso cremoso x 0.3 kg"], carrito.detalleDeCompra())
 	}
 }
-
-	
