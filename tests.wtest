@@ -2,12 +2,11 @@ import tp.*
 
 describe "Supermercado" {
 	method crearProductoDeVentaUnitaria(nombre, precioUnitario){
-		// TODO crear y retornar el producto correspondiente en base a tu modelo
-		return "cambiame por el objeto que corresponda"
+		return new ProductoUnitario(nombre = nombre, precio = precioUnitario)
 	}
+
 	method crearProductoDeVentaPorPeso(nombre, precioPorKilo, peso){
-		// TODO crear y retornar el producto correspondiente en base a tu modelo
-		return "cambiame por el objeto que corresponda"
+		return 	new ProductoPorPeso(nombre = nombre, precioPorKilo = precioPorKilo, peso = peso)
 	}
 	
 	test "El carrito está vacío cuando no se le agregaron productos"{
@@ -89,3 +88,5 @@ describe "Supermercado" {
 		assert.equals(["Chocolate", "Leche", "Queso cremoso x 0.3 kg"], carrito.detalleDeCompra())
 	}
 }
+
+	

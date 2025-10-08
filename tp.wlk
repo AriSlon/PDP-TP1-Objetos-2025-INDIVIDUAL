@@ -1,51 +1,35 @@
 // TODO agregar todo lo necesario para completar la implementación del carrito
 object carrito {
 
+	const property listaDeProductos = []
 
-const property listaDeProductos = []
-
-	method agregar(producto) {
-		listaDeProductos.add(producto)
-	}
-
-	method estaVacio() {
-		if(listaDeProductos.isEmpty())
-			return true
-		
-		else
-			return false
-	}
+	method agregar(producto) = listaDeProductos.add(producto)
 	
-	method cantidadDeProductos() {
-		return 	listaDeProductos.size()
-
-	}
+	method estaVacio() = listaDeProductos.isEmpty()
 	
-	method totalAAbonar() {
-		return 	listaDeProductos.map({producto => producto.precio()}).sum()
-
-	}
+	method cantidadDeProductos() = listaDeProductos.size()
 	
+	method totalAAbonar() = listaDeProductos.map({producto => producto.precio()}).sum()
+
 	method productoMasCaro() {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería retornar un producto en base al modelo que plantees
-		return "cambiame por el objeto que corresponda"
+
+		if(self.estaVacio())
+			self.error("El carrito no tiene productos")
+		else
+			return listaDeProductos.max({producto => producto.precio()})
+
 	}
+
+	method detalleDeCompra() = listaDeProductos.map({ producto => producto.descripcion() }).asSet().sortedBy({descripcion, otraDescripcion  => descripcion < otraDescripcion})  
 	
-	method detalleDeCompra() {
-		self.error("Falta implementar")
-		 // TODO CAMBIAME: Debería retornar una lista de strings
-		return []
-	}
 }
-
-// TODO modelar a los productos como creas conveniente
-
 
 class ProductoUnitario {
 
-	const nombre
-	const precioUnitario
+	const property nombre
+	const property precio
+
+	method descripcion() = nombre
 
 }
 
@@ -54,6 +38,10 @@ class ProductoPorPeso {
 	const nombre
 	const precioPorKilo
 	const peso
-	const precio = precioPorKilo * peso
 
+	method precio() = precioPorKilo * peso
+
+	method descripcion() = nombre + " x " + peso + " kg"
+	
 }
+
